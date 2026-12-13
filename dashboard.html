@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+<style>
+/* =========================
+   TASKFLOW DASHBOARD ENHANCEMENTS
+   ========================= */
+
+.dashboard-focus-row {
+    display: grid;
+    grid-template-columns: 1.35fr .65fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.focus-card,
+.quick-card {
+    background: white;
+    border: 1px solid #eceef4;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 22px rgba(40,45,80,.04);
+}
+
+.focus-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.focus-card::after {
+    content: "✦";
+    position: absolute;
+    right: 24px;
+    bottom: -14px;
+    font-size: 80px;
+    opacity: .05;
+}
+
+.focus-top,
+.quick-title,
+.progress-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.focus-top h2,
+.quick-title h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.focus-date {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: #f3f4ff;
+    color: #667eea;
+}
+
+.focus-message {
+    margin: 8px 0 17px;
+    color: #8b90a3;
+    font-size: 13px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: #eef0f5;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg,#667eea,#764ba2);
+    transition: width .35s ease;
+}
+
+.progress-meta {
+    margin-top: 9px;
+    color: #8b90a3;
+    font-size: 12px;
+}
+
+.progress-meta strong {
+    color: #252945;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.quick-action {
+    border: 1px solid #eceef4;
+    background: #fafbff;
+    border-radius: 13px;
+    padding: 12px 10px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 12px;
+    color: #3b3f57;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.quick-action:hover {
+    transform: translateY(-2px);
+    border-color: #cfd4ff;
+    box-shadow: 0 7px 16px rgba(40,45,80,.07);
+}
+
+.quick-action span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.section-heading-action-only {
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+body.dark-mode .focus-card,
+body.dark-mode .quick-card,
+body.dark-mode .quick-action {
+    background: #171a2b;
+    border-color: #292d43;
+}
+
+body.dark-mode .focus-message,
+body.dark-mode .progress-meta {
+    color: #a7abc0;
+}
+
+body.dark-mode .progress-meta strong {
+    color: #f0f1f7;
+}
+
+body.dark-mode .focus-date {
+    background: #252942;
+    color: #aeb8ff;
+}
+
+body.dark-mode .progress-track {
+    background: #292d43;
+}
+
+body.dark-mode .quick-action {
+    color: #e5e7ef;
+}
+
+
+/* =========================
+   EXTRA DASHBOARD POLISH
+   ========================= */
+
+.focus-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.focus-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 9px 10px;
+    border: 1px solid #eceef4;
+    border-radius: 12px;
+    background: #fafbff;
+}
+
+.focus-stat-icon {
+    font-size: 17px;
+}
+
+.focus-stat strong,
+.focus-stat small {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.focus-stat strong {
+    font-size: 12px;
+    color: #252945;
+}
+
+.focus-stat small {
+    margin-top: 2px;
+    font-size: 10px;
+    color: #8b90a3;
+}
+
+.dashboard-mini-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.mini-insight-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 17px 19px;
+    border: 1px solid #eceef4;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 8px 22px rgba(40,45,80,.04);
+}
+
+.mini-insight-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    border-radius: 13px;
+    background: #f3f4ff;
+    font-size: 21px;
+}
+
+.mini-insight-label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .9px;
+    color: #9297aa;
+}
+
+.mini-insight-card strong {
+    display: block;
+    color: #252945;
+    font-size: 14px;
+}
+
+.mini-insight-card p {
+    margin: 3px 0 0;
+    color: #8b90a3;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.task-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.task-tools .task-filters {
+    margin-bottom: 0;
+}
+
+.task-search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: min(270px, 100%);
+    padding: 0 12px;
+    border: 1px solid #e3e5ec;
+    border-radius: 11px;
+    background: white;
+}
+
+.task-search span {
+    color: #8b90a3;
+    font-size: 19px;
+}
+
+.task-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    padding: 10px 0;
+    background: transparent;
+    color: #252945;
+    font: inherit;
+    font-size: 12px;
+}
+
+body.dark-mode .focus-stat,
+body.dark-mode .mini-insight-card,
+body.dark-mode .task-search {
+    background: #171a2b;
+    border-color: #292d43;
+}
+
+body.dark-mode .focus-stat strong,
+body.dark-mode .mini-insight-card strong,
+body.dark-mode .task-search input {
+    color: #f0f1f7;
+}
+
+body.dark-mode .focus-stat small,
+body.dark-mode .mini-insight-card p {
+    color: #a7abc0;
+}
+
+body.dark-mode .mini-insight-icon {
+    background: #252942;
+}
+
+@media (max-width: 900px) {
+
+    .dashboard-focus-row {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-mini-row {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .focus-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .task-tools {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .task-search {
+        width: 100%;
+    }
+
+}
+
+
+/* =====================================================
+   TASKFLOW MOBILE-FIRST RESPONSIVE LAYOUT
+   Keeps the existing desktop layout and app functionality.
+   ===================================================== */
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img, video, canvas, svg {
+    max-width: 100%;
+}
+
+button, input, select, textarea {
+    touch-action: manipulation;
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        padding: 7px 8px calc(7px + env(safe-area-inset-bottom)) !important;
+        border-right: 0 !important;
+        border-top: 1px solid #e9ebf2 !important;
+        display: block !important;
+        z-index: 1000 !important;
+        box-shadow: 0 -5px 22px rgba(30, 35, 70, .08);
+    }
+
+    .sidebar .logo,
+    .sidebar .sidebar-bottom {
+        display: none !important;
+    }
+
+    .sidebar nav {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-around !important;
+        align-items: stretch !important;
+        gap: 3px !important;
+        width: 100% !important;
+    }
+
+    .sidebar .nav-button {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        min-height: 52px !important;
+        padding: 7px 2px !important;
+        border-radius: 11px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 3px !important;
+        font-size: 19px !important;
+        text-align: center !important;
+    }
+
+    .sidebar .nav-button span {
+        display: block !important;
+        font-size: 9px !important;
+        line-height: 1.1 !important;
+        white-space: nowrap !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 18px 15px calc(88px + env(safe-area-inset-bottom)) !important;
+    }
+
+    .topbar {
+        align-items: center !important;
+        gap: 10px !important;
+        margin-bottom: 18px !important;
+    }
+
+    .page-title h1 {
+        font-size: clamp(21px, 5vw, 26px) !important;
+    }
+
+    .page-title p {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+    }
+
+    .topbar-actions {
+        gap: 8px !important;
+    }
+
+    .user-text {
+        display: none !important;
+    }
+
+    .settings-top-button {
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 7px !important;
+        justify-content: center !important;
+    }
+
+    .settings-top-button > span:not(.settings-gear-mini) {
+        display: none !important;
+    }
+
+    .settings-gear-mini {
+        margin: 0 !important;
+    }
+
+    .welcome-card {
+        padding: 21px !important;
+        gap: 12px !important;
+        border-radius: 17px !important;
+    }
+
+    .welcome-card h2 {
+        font-size: 21px !important;
+    }
+
+    .welcome-card p {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+    }
+
+    .welcome-icon {
+        width: 46px !important;
+        height: 46px !important;
+        flex: 0 0 46px !important;
+        font-size: 21px !important;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .summary-card {
+        min-width: 0 !important;
+        padding: 14px !important;
+    }
+
+    .summary-card p {
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+    }
+
+    .summary-card h3 {
+        font-size: 24px !important;
+        margin-top: 10px !important;
+    }
+
+    .summary-icon {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 15px !important;
+    }
+
+    .dashboard-grid,
+    .dashboard-focus-row,
+    .dashboard-mini-row {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 13px !important;
+    }
+
+    .dashboard-card,
+    .focus-card,
+    .quick-card {
+        padding: 16px !important;
+        border-radius: 15px !important;
+    }
+
+    .focus-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+
+    .focus-stat {
+        padding: 8px 6px !important;
+        gap: 5px !important;
+    }
+
+    .focus-stat small {
+        font-size: 9px !important;
+    }
+
+    .focus-stat strong {
+        font-size: 11px !important;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .task-tools {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .task-search {
+        width: 100% !important;
+        min-height: 42px !important;
+    }
+
+    .section-heading {
+        align-items: stretch !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .section-heading .primary-button {
+        width: 100% !important;
+    }
+
+    .payment-summary {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .settings-profile-card,
+    .profile-header {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+    }
+
+    .settings-profile-button {
+        width: 100% !important;
+        justify-content: space-between !important;
+    }
+
+    .modal {
+        align-items: flex-end !important;
+        padding: 10px !important;
+    }
+
+    .modal-box {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: calc(100dvh - 20px) !important;
+        overflow-y: auto !important;
+        border-radius: 18px 18px 12px 12px !important;
+        padding: 20px !important;
+    }
+
+    .list-item,
+    .dashboard-card,
+    .summary-card,
+    .focus-card,
+    .quick-card {
+        min-width: 0;
+    }
+
+    .table-wrapper,
+    .table-container,
+    .overflow-table {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 420px) {
+    .main-content {
+        padding-left: 11px !important;
+        padding-right: 11px !important;
+    }
+
+    .topbar {
+        align-items: flex-start !important;
+    }
+
+    .page-title p {
+        max-width: 235px;
+    }
+
+    .focus-stats {
+        grid-template-columns: 1fr !important;
+    }
+
+    .focus-stat {
+        padding: 9px 10px !important;
+    }
+
+    .quick-action {
+        padding: 10px 7px !important;
+    }
+
+    .form-box {
+        padding: 25px 20px !important;
+    }
+}
+
+/* Mobile login and signup sizing */
+@media (max-width: 600px) {
+    body.login-page {
+        min-height: 100svh;
+        padding: 18px 12px !important;
+        align-items: center !important;
+    }
+
+    .container {
+        width: 100% !important;
+        max-width: 440px !important;
+    }
+
+    .form-box {
+        width: 100%;
+        border-radius: 17px !important;
+    }
+
+    .form-box input {
+        min-height: 46px;
+        font-size: 16px !important;
+    }
+
+    .form-box form > button {
+        min-height: 46px;
+    }
+}
+
+body.dark-mode .sidebar {
+    border-top-color: #292d40 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                ✦
+            </div>
+
+            <div>
+
+                <h2>
+                    TaskFlow
+                </h2>
+
+                <small>
+                    Plan. Track. Grow.
+                </small>
+
+            </div>
+
+        </div>
+
+        <nav>
+
+            <button class="nav-button active"
+                    data-section="dashboard"
+                    onclick="showSection('dashboard')">
+
+                🏠
+                <span>
+                    Dashboard
+                </span>
+
+            </button>
+
+            <button class="nav-button"
+                    data-section="tasks"
+                    onclick="showSection('tasks')">
+
+                ✅
+                <span>
+                    Tasks
+                </span>
+
+            </button>
+
+            <button class="nav-button"
+                    data-section="school"
+                    onclick="showSection('school')">
+
+                📚
+                <span>
+                    School
+                </span>
+
+            </button>
+
+            <button class="nav-button"
+                    data-section="payments"
+                    onclick="showSection('payments')">
+
+                💳
+                <span>
+                    Payments
+                </span>
+
+            </button>
+
+            <button class="nav-button"
+                    data-section="savings"
+                    onclick="showSection('savings')">
+
+                💰
+                <span>
+                    Savings
+                </span>
+
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button class="logout-button"
+                    onclick="logout()">
+
+                ↪
+                <span>
+                    Logout
+                </span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div class="page-title">
+
+                <h1 id="pageTitle">
+                    Dashboard
+                </h1>
+
+                <p id="pageSubtitle">
+                    Your school, tasks, payments and savings in one place.
+                </p>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="settings-top-button"
+                        onclick="showSection('settings')"
+                        aria-label="Open Settings">
+
+                    <span class="settings-gear-mini">
+                        ⚙️
+                    </span>
+
+                    <span>
+                        Settings
+                    </span>
+
+                </button>
+
+                <div class="user-info"
+                     onclick="showSection('profile')">
+
+                    <div class="user-text">
+
+                        <strong id="topUserName">
+                            User
+                        </strong>
+
+                        <small id="topUserEmail">
+                            user@gmail.com
+                        </small>
+
+                    </div>
+
+                    <div class="user-avatar"
+                         id="topAvatar">
+
+                        U
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             DASHBOARD
+             ========================= -->
+
+        <section id="dashboardSection">
+
+            <div class="welcome-card">
+
+                <div>
+
+                    <div class="welcome-label">
+                        
+                    </div>
+
+                    <h2 id="welcomeName">
+                        Welcome back!
+                    </h2>
+
+                    <p>
+                        Stay organized and make progress one step at a time.
+                    </p>
+
+                </div>
+
+                <div class="welcome-icon">
+                    ✨
+                </div>
+
+            </div>
+
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="summary-card-top">
+
+                        <p>
+                            Pending Tasks
+                        </p>
+
+                        <div class="summary-icon blue">
+                            ✅
+                        </div>
+
+                    </div>
+
+                    <h3 id="pendingTasksCount">
+                        0
+                    </h3>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-card-top">
+
+                        <p>
+                            School Activities
+                        </p>
+
+                        <div class="summary-icon purple">
+                            📚
+                        </div>
+
+                    </div>
+
+                    <h3 id="schoolCount">
+                        0
+                    </h3>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-card-top">
+
+                        <p>
+                            Unpaid Payments
+                        </p>
+
+                        <div class="summary-icon orange">
+                            💳
+                        </div>
+
+                    </div>
+
+                    <h3 id="unpaidPaymentsCount">
+                        0
+                    </h3>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-card-top">
+
+                        <p>
+                            Completed Tasks
+                        </p>
+
+                        <div class="summary-icon green">
+                            🏆
+                        </div>
+
+                    </div>
+
+                    <h3 id="completedTasksCount">
+                        0
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 PROGRESS + QUICK ACTIONS
+                 ========================= -->
+
+            <div class="dashboard-focus-row">
+
+                <div class="focus-card">
+
+                    <div class="focus-top">
+
+                        <h2>
+                            📈 Your Progress
+                        </h2>
+
+                        <span class="focus-date"
+                              id="todayDate">
+
+                            Today
+
+                        </span>
+
+                    </div>
+
+
+                    <p class="focus-message"
+                       id="focusMessage">
+
+                        Complete a task to start making progress.
+
+                    </p>
+
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill"
+                             id="taskProgressFill">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-meta">
+
+                        <span id="taskProgressText">
+                            0% completed
+                        </span>
+
+                        <strong id="taskProgressCount">
+                            0 of 0 tasks
+                        </strong>
+
+                    </div>
+
+
+                    <div class="focus-stats">
+
+                        <div class="focus-stat">
+
+                            <span class="focus-stat-icon">
+                                ⏰
+                            </span>
+
+                            <div>
+
+                                <strong id="overdueTaskCount">
+                                    0
+                                </strong>
+
+                                <small>
+                                    Overdue
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="focus-stat">
+
+                            <span class="focus-stat-icon">
+                                📌
+                            </span>
+
+                            <div>
+
+                                <strong id="todayTaskCount">
+                                    0
+                                </strong>
+
+                                <small>
+                                    Due today
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="focus-stat">
+
+                            <span class="focus-stat-icon">
+                                🎯
+                            </span>
+
+                            <div>
+
+                                <strong id="nextTaskName">
+                                    None
+                                </strong>
+
+                                <small>
+                                    Next focus
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-card">
+
+                    <div class="quick-title">
+
+                        <h2>
+                            ⚡ Quick Actions
+                        </h2>
+
+                    </div>
+
+
+                    <div class="quick-actions">
+
+                        <button class="quick-action"
+                                onclick="openTaskModal()">
+
+                            <span>
+                                ✅
+                            </span>
+
+                            Add Task
+
+                        </button>
+
+
+                        <button class="quick-action"
+                                onclick="openSchoolModal()">
+
+                            <span>
+                                📚
+                            </span>
+
+                            Add School
+
+                        </button>
+
+
+                        <button class="quick-action"
+                                onclick="openPaymentModal()">
+
+                            <span>
+                                💳
+                            </span>
+
+                            Add Payment
+
+                        </button>
+
+
+                        <button class="quick-action"
+                                onclick="showSection('savings')">
+
+                            <span>
+                                💰
+                            </span>
+
+                            Savings
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 DAILY INSIGHTS
+                 ========================= -->
+
+            <div class="dashboard-mini-row">
+
+                <div class="mini-insight-card">
+
+                    <div class="mini-insight-icon">
+                        💡
+                    </div>
+
+                    <div>
+
+                        <span class="mini-insight-label">
+                            DAILY BOOST
+                        </span>
+
+                        <strong id="dailyBoostTitle">
+                            Keep moving
+                        </strong>
+
+                        <p id="dailyBoostText">
+                            Small steps today make tomorrow easier.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mini-insight-card">
+
+                    <div class="mini-insight-icon">
+                        🔎
+                    </div>
+
+                    <div>
+
+                        <span class="mini-insight-label">
+                            TASK RADAR
+                        </span>
+
+                        <strong id="taskRadarTitle">
+                            Nothing urgent
+                        </strong>
+
+                        <p id="taskRadarText">
+                            Your dashboard will show your next important task here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 DASHBOARD CARDS
+                 ========================= -->
+
+            <div class="dashboard-grid">
+
+                <div>
+
+                    <div class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>
+                                Today's Tasks
+                            </h2>
+
+                            <button class="small-button"
+                                    onclick="showSection('tasks')">
+
+                                View all
+
+                            </button>
+
+                        </div>
+
+                        <div id="todayTasks"></div>
+
+                    </div>
+
+
+                    <div class="dashboard-card savings-card">
+
+                        <div class="card-header">
+
+                            <h2>
+                                💰 My Savings
+                            </h2>
+
+                            <button class="small-button"
+                                    onclick="showSection('savings')">
+
+                                Open
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="savings-goal">
+
+                            <div>
+
+                                <div class="savings-current"
+                                     id="savingsCurrent">
+
+                                    ₱0
+
+                                </div>
+
+                                <small>
+                                    saved so far
+                                </small>
+
+                            </div>
+
+
+                            <div class="savings-goal-text">
+
+                                Goal
+                                <br>
+
+                                <strong id="savingsGoal">
+                                    ₱0
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="savings-progress">
+
+                            <div class="savings-progress-bar"
+                                 id="savingsProgress">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="savings-footer">
+
+                            <span id="savingsPercent">
+                                0% complete
+                            </span>
+
+                            <span id="savingsRemaining">
+                                ₱0 remaining
+                            </span>
+
+                        </div>
+
+
+                        <div class="savings-actions">
+
+                            <button class="savings-add"
+                                    onclick="addSavings()">
+
+                                + Add Savings
+
+                            </button>
+
+                            <button class="savings-edit"
+                                    onclick="setSavingsGoal()">
+
+                                Edit Goal
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>
+                                Upcoming
+                            </h2>
+
+                            <button class="small-button"
+                                    onclick="showSection('school')">
+
+                                School
+
+                            </button>
+
+                        </div>
+
+                        <div id="upcomingItems"></div>
+
+                    </div>
+
+
+                    <div class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>
+                                Payment Overview
+                            </h2>
+
+                            <button class="small-button"
+                                    onclick="showSection('payments')">
+
+                                View all
+
+                            </button>
+
+                        </div>
+
+                        <div id="paymentOverview"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TASKS
+             ========================= -->
+
+        <section id="tasksSection"
+                 class="hidden-section">
+
+            <div class="section-heading section-heading-action-only">
+
+                <button class="primary-button"
+                        onclick="openTaskModal()">
+
+                    + Add Task
+
+                </button>
+
+            </div>
+
+
+            <div class="task-tools">
+
+                <div class="task-filters">
+
+                    <button class="filter-button active"
+                            data-filter="all"
+                            onclick="setTaskFilter('all')">
+
+                        All
+
+                    </button>
+
+
+                    <button class="filter-button"
+                            data-filter="pending"
+                            onclick="setTaskFilter('pending')">
+
+                        Pending
+
+                    </button>
+
+
+                    <button class="filter-button"
+                            data-filter="completed"
+                            onclick="setTaskFilter('completed')">
+
+                        Completed
+
+                    </button>
+
+                </div>
+
+
+                <div class="task-search">
+
+                    <span>
+                        ⌕
+                    </span>
+
+                    <input
+                        id="taskSearchInput"
+                        type="search"
+                        maxlength="50"
+                        placeholder="Search tasks..."
+                        oninput="filterTaskListBySearch()">
+
+                </div>
+
+            </div>
+
+
+            <div class="item-list"
+                 id="taskList">
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SCHOOL
+             ========================= -->
+
+        <section id="schoolSection"
+                 class="hidden-section">
+
+            <div class="section-heading section-heading-action-only">
+
+                <button class="primary-button"
+                        onclick="openSchoolModal()">
+
+                    + Add Activity
+
+                </button>
+
+            </div>
+
+
+            <div class="item-list"
+                 id="schoolList">
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PAYMENTS
+             ========================= -->
+
+        <section id="paymentsSection"
+                 class="hidden-section">
+
+            <div class="section-heading section-heading-action-only">
+
+                <button class="primary-button"
+                        onclick="openPaymentModal()">
+
+                    + Add Payment
+
+                </button>
+
+            </div>
+
+
+            <div class="payment-summary">
+
+                <div>
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="paymentTotal">
+                        ₱0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Paid
+                    </span>
+
+                    <strong id="paymentPaid">
+                        ₱0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Unpaid
+                    </span>
+
+                    <strong id="paymentUnpaid">
+                        ₱0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="item-list"
+                 id="paymentList">
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SAVINGS
+             ========================= -->
+
+        <section id="savingsSection"
+                 class="hidden-section">
+
+            <div class="section-heading section-heading-action-only">
+
+                <button class="primary-button"
+                        onclick="setSavingsGoal()">
+
+                    Set Goal
+
+                </button>
+
+            </div>
+
+
+            <div class="dashboard-card savings-card">
+
+                <div class="savings-goal">
+
+                    <div>
+
+                        <div class="savings-current"
+                             id="bigSavingsCurrent">
+
+                            ₱0
+
+                        </div>
+
+                        <small>
+                            Current Savings
+                        </small>
+
+                    </div>
+
+
+                    <div class="savings-goal-text">
+
+                        Goal
+                        <br>
+
+                        <strong id="bigSavingsGoal">
+                            ₱0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="savings-progress">
+
+                    <div class="savings-progress-bar"
+                         id="bigSavingsProgress">
+
+                    </div>
+
+                </div>
+
+
+                <div class="savings-footer">
+
+                    <span id="bigSavingsPercent">
+                        0% complete
+                    </span>
+
+                    <span id="bigSavingsRemaining">
+                        ₱0 remaining
+                    </span>
+
+                </div>
+
+
+                <div class="savings-actions">
+
+                    <button class="savings-add"
+                            onclick="addSavings()">
+
+                        + Add Savings
+
+                    </button>
+
+
+                    <button class="savings-edit"
+                            onclick="removeSavings()">
+
+                        Remove Savings
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SETTINGS
+             ========================= -->
+
+        <section id="settingsSection"
+                 class="hidden-section">
+
+            <div class="settings-hero">
+
+                <div class="settings-hero-icon">
+                    ⚙
+                </div>
+
+                <div class="settings-hero-content">
+
+                    <span class="settings-eyebrow">
+                        TASKFLOW SETTINGS
+                    </span>
+
+                    <h1>
+                        Make TaskFlow yours.
+                    </h1>
+
+                    <p>
+                        Personalize your workspace, appearance and profile.
+                    </p>
+
+                </div>
+
+                <div class="settings-hero-decoration">
+                    ✦
+                </div>
+
+            </div>
+
+
+            <div class="settings-label">
+                APPEARANCE
+            </div>
+
+
+            <div class="settings-grid">
+
+                <div class="dashboard-card settings-card settings-appearance-card">
+
+                    <div class="settings-icon settings-icon-purple"
+                         id="themeIcon">
+
+                        ☀️
+
+                    </div>
+
+
+                    <div class="settings-content">
+
+                        <div class="settings-title-row">
+
+                            <h2>
+                                Dark Mode
+                            </h2>
+
+                            <span class="settings-badge"
+                                  id="themeStatus">
+
+                                Light mode
+
+                            </span>
+
+                        </div>
+
+
+                        <p>
+                            Give your workspace a darker look that is easier on the eyes.
+                        </p>
+
+                    </div>
+
+
+                    <label class="modern-switch"
+                           aria-label="Toggle dark mode">
+
+                        <input
+                            type="checkbox"
+                            id="darkModeToggle"
+                            onchange="setDarkModeFromSwitch(this)">
+
+                        <span class="switch-track">
+
+                            <span class="switch-thumb"></span>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="settings-label">
+                ACCOUNT
+            </div>
+
+
+            <div class="dashboard-card settings-profile-card">
+
+                <div class="settings-profile-left">
+
+                    <div class="settings-profile-avatar"
+                         id="settingsAvatar">
+
+                        U
+
+                    </div>
+
+
+                    <div class="settings-profile-info">
+
+                        <span class="settings-mini-label">
+                            YOUR PROFILE
+                        </span>
+
+                        <h2 id="settingsProfileName">
+                            User
+                        </h2>
+
+                        <p id="settingsProfileEmail">
+                            user@gmail.com
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button class="settings-profile-button"
+                        onclick="showSection('profile')">
+
+                    <span>
+                        Edit Profile
+                    </span>
+
+                    <span class="settings-arrow">
+                        →
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <div class="settings-tip">
+
+                <span>
+                    💡
+                </span>
+
+                <div>
+
+                    <strong>
+                        Quick tip
+                    </strong>
+
+                    <p>
+                        Your settings are saved automatically on this device.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PROFILE
+             ========================= -->
+
+        <section id="profileSection"
+                 class="hidden-section">
+
+            <div class="section-heading section-heading-action-only">
+            </div>
+
+
+            <div class="dashboard-card profile-card">
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar"
+                         id="profileAvatar">
+
+                        U
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 id="profileDisplayName">
+                            User
+                        </h2>
+
+                        <p id="profileDisplayEmail">
+                            user@gmail.com
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-form">
+
+                    <label for="profileName">
+                        Display Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profileName"
+                        maxlength="24"
+                        placeholder="Your name">
+
+
+                    <label for="profilePicture">
+                        Profile Picture
+                    </label>
+
+                    <input
+                        type="file"
+                        id="profilePicture"
+                        accept="image/*">
+
+
+                    <button class="primary-button"
+                            onclick="saveProfile()">
+
+                        Save Profile
+
+                    </button>
+
+
+                    <p class="message"
+                       id="profileMessage">
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================
+     TASK MODAL
+     ========================= -->
+
+<div class="modal hidden"
+     id="taskModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                Add Task
+            </h2>
+
+            <button onclick="closeModal('taskModal')">
+                ✕
+            </button>
+
+        </div>
+
+
+        <form id="taskForm">
+
+            <label>
+                Task Name
+            </label>
+
+            <input
+                type="text"
+                id="taskTitle"
+                maxlength="80"
+                required>
+
+
+            <label>
+                Due Date
+            </label>
+
+            <input
+                type="date"
+                id="taskDate">
+
+
+            <label>
+                Priority
+            </label>
+
+            <select id="taskPriority">
+
+                <option value="low">
+                    Low
+                </option>
+
+                <option value="medium"
+                        selected>
+
+                    Medium
+
+                </option>
+
+                <option value="high">
+                    High
+                </option>
+
+            </select>
+
+
+            <button class="primary-button"
+                    type="submit">
+
+                Add Task
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     SCHOOL MODAL
+     ========================= -->
+
+<div class="modal hidden"
+     id="schoolModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                Add School Activity
+            </h2>
+
+            <button onclick="closeModal('schoolModal')">
+                ✕
+            </button>
+
+        </div>
+
+
+        <form id="schoolForm">
+
+            <label>
+                Activity
+            </label>
+
+            <input
+                type="text"
+                id="schoolTitle"
+                maxlength="80"
+                required>
+
+
+            <label>
+                Subject
+            </label>
+
+            <input
+                type="text"
+                id="schoolSubject"
+                maxlength="50">
+
+
+            <label>
+                Date
+            </label>
+
+            <input
+                type="date"
+                id="schoolDate">
+
+
+            <label>
+                Time
+            </label>
+
+            <input
+                type="time"
+                id="schoolTime">
+
+
+            <button class="primary-button"
+                    type="submit">
+
+                Add Activity
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     PAYMENT MODAL
+     ========================= -->
+
+<div class="modal hidden"
+     id="paymentModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                Add Payment
+            </h2>
+
+            <button onclick="closeModal('paymentModal')">
+                ✕
+            </button>
+
+        </div>
+
+
+        <form id="paymentForm">
+
+            <label>
+                Payment Name
+            </label>
+
+            <input
+                type="text"
+                id="paymentTitle"
+                maxlength="80"
+                required>
+
+
+            <label>
+                Amount
+            </label>
+
+            <input
+                type="number"
+                id="paymentAmount"
+                min="0"
+                step="0.01"
+                required>
+
+
+            <label>
+                Due Date
+            </label>
+
+            <input
+                type="date"
+                id="paymentDate">
+
+
+            <button class="primary-button"
+                    type="submit">
+
+                Add Payment
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+<script>
+/* =========================
+   TASKFLOW DASHBOARD EXTRAS
+   ========================= */
+
+function updateDashboardEnhancements() {
+
+    if (
+        typeof dashboardData === "undefined" ||
+        !dashboardData
+    ) {
+        return;
+    }
+
+
+    const tasks =
+        Array.isArray(dashboardData.tasks)
+            ? dashboardData.tasks
+            : [];
+
+
+    const pendingTasks =
+        tasks.filter(
+            task => !task.completed
+        );
+
+
+    const completed =
+        tasks.filter(
+            task => task.completed
+        ).length;
+
+
+    const total =
+        tasks.length;
+
+
+    const percent =
+        total
+            ? Math.round(
+                (completed / total) * 100
+            )
+            : 0;
+
+
+    const today =
+        new Date()
+            .toISOString()
+            .slice(0, 10);
+
+
+    const fill =
+        document.getElementById(
+            "taskProgressFill"
+        );
+
+
+    const text =
+        document.getElementById(
+            "taskProgressText"
+        );
+
+
+    const count =
+        document.getElementById(
+            "taskProgressCount"
+        );
+
+
+    const message =
+        document.getElementById(
+            "focusMessage"
+        );
+
+
+    const date =
+        document.getElementById(
+            "todayDate"
+        );
+
+
+    const overdueEl =
+        document.getElementById(
+            "overdueTaskCount"
+        );
+
+
+    const todayEl =
+        document.getElementById(
+            "todayTaskCount"
+        );
+
+
+    const nextNameEl =
+        document.getElementById(
+            "nextTaskName"
+        );
+
+
+    const boostTitle =
+        document.getElementById(
+            "dailyBoostTitle"
+        );
+
+
+    const boostText =
+        document.getElementById(
+            "dailyBoostText"
+        );
+
+
+    const radarTitle =
+        document.getElementById(
+            "taskRadarTitle"
+        );
+
+
+    const radarText =
+        document.getElementById(
+            "taskRadarText"
+        );
+
+
+    const overdue =
+        pendingTasks.filter(
+            task =>
+                task.date &&
+                task.date < today
+        ).length;
+
+
+    const dueToday =
+        pendingTasks.filter(
+            task =>
+                task.date === today
+        ).length;
+
+
+    const datedPending =
+        pendingTasks
+            .filter(
+                task => task.date
+            )
+            .sort(
+                (a, b) =>
+                    a.date.localeCompare(
+                        b.date
+                    )
+            );
+
+
+    const nextTask =
+        datedPending[0] ||
+        pendingTasks[0] ||
+        null;
+
+
+    if (fill) {
+
+        fill.style.width =
+            percent + "%";
+
+    }
+
+
+    if (text) {
+
+        text.textContent =
+            percent +
+            "% completed";
+
+    }
+
+
+    if (count) {
+
+        count.textContent =
+            completed +
+            " of " +
+            total +
+            " tasks";
+
+    }
+
+
+    if (overdueEl) {
+
+        overdueEl.textContent =
+            overdue;
+
+    }
+
+
+    if (todayEl) {
+
+        todayEl.textContent =
+            dueToday;
+
+    }
+
+
+    if (nextNameEl) {
+
+        nextNameEl.textContent =
+            nextTask
+                ? nextTask.title
+                : "None";
+
+    }
+
+
+    if (message) {
+
+        if (!total) {
+
+            message.textContent =
+                "Ready when you are. Add your first task and start your day strong.";
+
+        }
+
+        else if (percent === 100) {
+
+            message.textContent =
+                "Amazing! Everything is completed. You are all caught up! 🎉";
+
+        }
+
+        else if (overdue > 0) {
+
+            message.textContent =
+                "You have " +
+                overdue +
+                " overdue task" +
+                (overdue === 1 ? "" : "s") +
+                ". Clear the oldest one first.";
+
+        }
+
+        else if (percent >= 75) {
+
+            message.textContent =
+                "Almost there! Finish a few more tasks and you are done.";
+
+        }
+
+        else if (percent >= 50) {
+
+            message.textContent =
+                "Nice progress! Keep going and stay consistent.";
+
+        }
+
+        else {
+
+            message.textContent =
+                "One task at a time. Small progress still counts.";
+
+        }
+
+    }
+
+
+    if (date) {
+
+        date.textContent =
+            new Date().toLocaleDateString(
+                "en-PH",
+                {
+                    weekday: "short",
+                    month: "short",
+                    day: "numeric"
+                }
+            );
+
+    }
+
+
+    /* =========================
+       DAILY BOOST
+       ========================= */
+
+    const boosts = [
+
+        [
+            "Start small",
+            "Pick one task and give it your full attention."
+        ],
+
+        [
+            "Stay consistent",
+            "A little progress today is better than waiting for the perfect moment."
+        ],
+
+        [
+            "Clear the clutter",
+            "Finishing one small task can make the rest of your list feel easier."
+        ],
+
+        [
+            "Keep your goal visible",
+            "Your savings and school goals become easier when you check them often."
+        ],
+
+        [
+            "Plan the next move",
+            "Choose your next task before you finish the current one."
+        ],
+
+        [
+            "You are in control",
+            "TaskFlow is here to help you organize your day, not overwhelm it."
+        ]
+
+    ];
+
+
+    const boost =
+        boosts[
+            new Date().getDate() %
+            boosts.length
+        ];
+
+
+    if (boostTitle) {
+
+        boostTitle.textContent =
+            boost[0];
+
+    }
+
+
+    if (boostText) {
+
+        boostText.textContent =
+            boost[1];
+
+    }
+
+
+    /* =========================
+       TASK RADAR
+       ========================= */
+
+    if (
+        radarTitle &&
+        radarText
+    ) {
+
+        if (overdue > 0) {
+
+            radarTitle.textContent =
+                overdue +
+                " task" +
+                (overdue === 1
+                    ? " needs"
+                    : "s need") +
+                " attention";
+
+            radarText.textContent =
+                "Start with your oldest overdue task.";
+
+        }
+
+        else if (dueToday > 0) {
+
+            radarTitle.textContent =
+                dueToday +
+                " task" +
+                (dueToday === 1
+                    ? " due"
+                    : "s due") +
+                " today";
+
+            radarText.textContent =
+                "Your next priority is waiting in your task list.";
+
+        }
+
+        else if (nextTask) {
+
+            radarTitle.textContent =
+                "Next: " +
+                nextTask.title;
+
+            radarText.textContent =
+                nextTask.date
+                    ? "Due " +
+                      nextTask.date
+                    : "No due date set.";
+
+        }
+
+        else {
+
+            radarTitle.textContent =
+                "Nothing urgent";
+
+            radarText.textContent =
+                "Your dashboard will show your next important task here.";
+
+        }
+
+    }
+
+}
+
+
+/* =========================
+   TASK SEARCH
+   ========================= */
+
+function filterTaskListBySearch() {
+
+    const input =
+        document.getElementById(
+            "taskSearchInput"
+        );
+
+
+    const list =
+        document.getElementById(
+            "taskList"
+        );
+
+
+    if (!input || !list) {
+        return;
+    }
+
+
+    const query =
+        input.value
+            .trim()
+            .toLowerCase();
+
+
+    const items =
+        list.querySelectorAll(
+            ".list-item"
+        );
+
+
+    items.forEach(
+        item => {
+
+            item.style.display =
+                !query ||
+                item.textContent
+                    .toLowerCase()
+                    .includes(query)
+                    ? ""
+                    : "none";
+
+        }
+    );
+
+}
+
+
+/* =========================
+   CONNECT TO EXISTING RENDER
+   ========================= */
+
+const originalRenderAll =
+    typeof renderAll === "function"
+        ? renderAll
+        : null;
+
+
+if (originalRenderAll) {
+
+    const taskflowOriginalRenderAll =
+        originalRenderAll;
+
+
+    renderAll =
+        function() {
+
+            taskflowOriginalRenderAll();
+
+            updateDashboardEnhancements();
+
+            filterTaskListBySearch();
+
+        };
+
+}
+
+
+if (
+    document.readyState ===
+    "loading"
+) {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        updateDashboardEnhancements
+    );
+
+}
+
+else {
+
+    updateDashboardEnhancements();
+
+}
+
+</script>
+
+</body>
+</html>

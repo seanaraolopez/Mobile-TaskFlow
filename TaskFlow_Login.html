@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+<div class="container">
+
+    <div class="form-box" id="loginBox">
+        <div class="brand-mini">✦ TaskFlow</div>
+        <h1>Welcome Back</h1>
+        <p>Login to your account</p>
+
+        <form id="loginForm">
+            <input type="text" id="loginName" placeholder="Name" maxlength="24" required>
+            <small class="input-instruction">Name must be 24 characters or less.</small>
+
+            <input type="email" id="loginEmail" placeholder="Gmail"
+                   pattern="[a-z0-9._%+-]+@gmail\.com" required>
+            <small class="input-instruction">Gmail must be lowercase and end with @gmail.com.</small>
+
+            <div class="password-box">
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="button" class="toggle-password"
+                        onclick="togglePassword('loginPassword', this)"
+                        aria-label="Show password">👁</button>
+            </div>
+            <small class="input-instruction">Password must be at least 6 characters and contain at least one symbol.</small>
+
+            <button type="submit">Login</button>
+            <p class="message" id="loginMessage"></p>
+        </form>
+
+        <p class="forgot-password">
+            <span onclick="showResetPassword()">Forgot password? Reset password</span>
+        </p>
+
+        <p class="switch">
+            Don't have an account?
+            <span onclick="showSignup()">Sign Up</span>
+        </p>
+    </div>
+
+    <div class="form-box hidden" id="signupBox">
+        <div class="brand-mini">✦ TaskFlow</div>
+        <h1>Create Account</h1>
+        <p>Step 1 of 2</p>
+
+        <form id="signupForm">
+            <input type="text" id="signupName" placeholder="Name" maxlength="24" required>
+            <small class="input-instruction">Name must be 24 characters or less.</small>
+
+            <input type="email" id="signupEmail" placeholder="Gmail"
+                   pattern="[a-z0-9._%+-]+@gmail\.com" required>
+            <small class="input-instruction">Gmail must be lowercase and end with @gmail.com.</small>
+
+            <div class="password-box">
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <button type="button" class="toggle-password"
+                        onclick="togglePassword('signupPassword', this)"
+                        aria-label="Show password">👁</button>
+            </div>
+            <small class="input-instruction">Password must be at least 6 characters and contain at least one symbol.</small>
+
+            <button type="submit">Continue</button>
+            <p class="message" id="signupMessage"></p>
+        </form>
+
+        <p class="switch">
+            Already have an account?
+            <span onclick="showLogin()">Login</span>
+        </p>
+    </div>
+
+    <div class="form-box hidden" id="confirmBox">
+        <div class="brand-mini">✦ TaskFlow</div>
+        <h1>Confirm Password</h1>
+        <p>Step 2 of 2</p>
+
+        <form id="confirmForm">
+            <div class="password-box">
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                <button type="button" class="toggle-password"
+                        onclick="togglePassword('confirmPassword', this)"
+                        aria-label="Show password">👁</button>
+            </div>
+            <small class="input-instruction">Enter the same password again.</small>
+
+            <button type="submit">Create Account</button>
+            <button type="button" class="back-button" onclick="backToSignup()">Back</button>
+            <p class="message" id="confirmMessage"></p>
+        </form>
+    </div>
+
+    <div class="form-box hidden" id="resetBox">
+        <div class="brand-mini">✦ TaskFlow</div>
+        <h1>Reset Password</h1>
+        <p>Verify your account</p>
+
+        <form id="resetVerifyForm">
+            <input type="text" id="resetName" placeholder="Name" maxlength="24" required>
+            <small class="input-instruction">Enter the name used for your account.</small>
+
+            <input type="email" id="resetEmail" placeholder="Gmail"
+                   pattern="[a-z0-9._%+-]+@gmail\.com" required>
+            <small class="input-instruction">Gmail must be lowercase and end with @gmail.com.</small>
+
+            <button type="submit">Verify Account</button>
+            <button type="button" class="back-button" onclick="showLogin()">Back to Login</button>
+            <p class="message" id="resetMessage"></p>
+        </form>
+    </div>
+
+    <div class="form-box hidden" id="newPasswordBox">
+        <div class="brand-mini">✦ TaskFlow</div>
+        <h1>New Password</h1>
+        <p>Create your new password</p>
+
+        <form id="newPasswordForm">
+            <div class="password-box">
+                <input type="password" id="newPassword" placeholder="New Password" required>
+                <button type="button" class="toggle-password"
+                        onclick="togglePassword('newPassword', this)"
+                        aria-label="Show password">👁</button>
+            </div>
+            <small class="input-instruction">Password must be at least 6 characters and contain at least one symbol.</small>
+
+            <div class="password-box">
+                <input type="password" id="newPasswordConfirm" placeholder="Confirm New Password" required>
+                <button type="button" class="toggle-password"
+                        onclick="togglePassword('newPasswordConfirm', this)"
+                        aria-label="Show password">👁</button>
+            </div>
+            <small class="input-instruction">Enter the same password again.</small>
+
+            <button type="submit">Reset Password</button>
+            <p class="message" id="newPasswordMessage"></p>
+        </form>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
